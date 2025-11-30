@@ -1,26 +1,72 @@
-function knightMoves(currPath, newPath) {
-  if (!isInLegalRange(currPath) || !isInLegalRange(newPath)) {
+function knightMoves(rootPos, newPos) {
+  if (!isInLegalRange(rootPos) || !isInLegalRange(newPos)) {
     console.log("invalid");
     return;
   }
 
   console.log("lesgo");
+  console.log("root position: " + rootPos);
+  console.log("");
+
+  const queue = [
+    { pos: rootPos, moves: generatePossibleMoves(rootPos), reference: null },
+  ];
+
+  let index = queue.shift();
+  while (!areEqual(index.pos, newPos)) {
+    const visitedPath = [];
+    let indexPath = index;
+    while (indexPath != null) {
+      visitedPath.unshift(indexPath.pos);
+      indexPath = indexPath.reference;
+    }
+
+    for (let i = 0; i < index.moves.length; i++) {
+      queue.push({
+        pos: index.moves[i],
+        moves: generatePossibleMoves(index.moves[i]),
+        reference: index,
+      });
+
+      console.log("visited path: " + visitedPath);
+      console.log("current position: " + index.moves[i]);
+      console.log("possible moves: " + generatePossibleMoves(index.moves[i]));
+      console.log("");
+    }
+
+    index = queue.shift();
+  }
+  console.log("current position: " + index.pos);
 }
 
-function isInLegalRange(path) {
-  if (path[0] < 0 || path[0] > 7) {
+function areEqual(arr1, arr2) {
+  if (arr1.length !== arr2.length) {
     return false;
   }
 
-  if (path[1] < 0 || path[1] > 7) {
+  for (let i = 0; i < arr1.length; i++) {
+    if (arr1[i] !== arr2[i]) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function isInLegalRange(pos) {
+  if (pos[0] < 0 || pos[0] > 7) {
+    return false;
+  }
+
+  if (pos[1] < 0 || pos[1] > 7) {
     return false;
   }
 
   return true;
 }
 
-function generatePossibleMoves(path) {
-  const [x, y] = path;
+function generatePossibleMoves(pos) {
+  const [x, y] = pos;
   const movesList = [];
 
   // first quarter
@@ -39,12 +85,8 @@ function generatePossibleMoves(path) {
   movesList.push([x - 1, y + 2]);
   movesList.push([x - 2, y + 1]);
 
-  console.log(movesList);
   const legalMovesList = movesList.filter((move) => isInLegalRange(move));
-  console.log(legalMovesList);
+  return legalMovesList;
 }
 
-// console.log(isInLegalRange([0, 7]));
-// generatePossibleMoves([0, 7]);
-generatePossibleMoves([3, 0]);
-// knightMoves([0, 0], [1, 2]);
+knightMoves([0, 0], [2, 0]);
