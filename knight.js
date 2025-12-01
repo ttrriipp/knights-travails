@@ -24,19 +24,40 @@ function knightMoves(rootPos, newPos) {
     for (let i = 0; i < index.moves.length; i++) {
       queue.push({
         pos: index.moves[i],
-        moves: generatePossibleMoves(index.moves[i]),
+        moves: generatePossibleMoves(index.moves[i]).filter(
+          (move) =>
+            !visitedPath.some(
+              (arr) => JSON.stringify(arr) === JSON.stringify(move),
+            ),
+        ),
         reference: index,
       });
 
       console.log("visited path: " + visitedPath);
       console.log("current position: " + index.moves[i]);
-      console.log("possible moves: " + generatePossibleMoves(index.moves[i]));
+      console.log(
+        "possible moves: " +
+          generatePossibleMoves(index.moves[i]).filter(
+            (move) =>
+              !visitedPath.some(
+                (arr) => JSON.stringify(arr) === JSON.stringify(move),
+              ),
+          ),
+      );
       console.log("");
     }
 
     index = queue.shift();
   }
   console.log("current position: " + index.pos);
+  const visitedPath = [];
+  let indexPath = index;
+  while (indexPath != null) {
+    visitedPath.unshift(indexPath.pos);
+    indexPath = indexPath.reference;
+  }
+  console.log("number of moves: " + (visitedPath.length - 1));
+  console.log("visited path: " + visitedPath);
 }
 
 function areEqual(arr1, arr2) {
@@ -89,4 +110,4 @@ function generatePossibleMoves(pos) {
   return legalMovesList;
 }
 
-knightMoves([0, 0], [2, 0]);
+knightMoves([0, 0], [3, 3]);
