@@ -4,10 +4,6 @@ function knightMoves(rootPos, newPos) {
     return;
   }
 
-  console.log("lesgo");
-  console.log("root position: " + rootPos);
-  console.log("");
-
   const queue = [
     { pos: rootPos, moves: generatePossibleMoves(rootPos), reference: null },
   ];
@@ -32,32 +28,22 @@ function knightMoves(rootPos, newPos) {
         ),
         reference: index,
       });
-
-      console.log("visited path: " + visitedPath);
-      console.log("current position: " + index.moves[i]);
-      console.log(
-        "possible moves: " +
-          generatePossibleMoves(index.moves[i]).filter(
-            (move) =>
-              !visitedPath.some(
-                (arr) => JSON.stringify(arr) === JSON.stringify(move),
-              ),
-          ),
-      );
-      console.log("");
     }
 
     index = queue.shift();
   }
-  console.log("current position: " + index.pos);
   const visitedPath = [];
   let indexPath = index;
   while (indexPath != null) {
     visitedPath.unshift(indexPath.pos);
     indexPath = indexPath.reference;
   }
-  console.log("number of moves: " + (visitedPath.length - 1));
-  console.log("visited path: " + visitedPath);
+  console.log(
+    "You made it in " + (visitedPath.length - 1) + " moves! Here's your path:",
+  );
+  for (let i = 0; i < visitedPath.length; i++) {
+    console.log(visitedPath[i]);
+  }
 }
 
 function areEqual(arr1, arr2) {
@@ -110,4 +96,4 @@ function generatePossibleMoves(pos) {
   return legalMovesList;
 }
 
-knightMoves([0, 0], [3, 3]);
+knightMoves([3, 3], [0, 0]);
